@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 // ── TOKENS ─────────────────────────────────────────────────────
 const T = {
@@ -214,7 +215,7 @@ const FAQS = [
   {q:"¿TapeIA tiene costo?",a:"No. TapeIA es 100% gratuito para siempre para estudiantes paraguayos. El proyecto existe para reducir la brecha de acceso a orientación vocacional de calidad, no para generar ganancias de los estudiantes."},
 ];
 
-// ── STAR FIELD ──────────────────────────────────────────────────
+// ── STAR FIELD ──────��───────────────────────────────────────────
 function Stars({p=0.2}){
   const s=useRef(Array.from({length:70},(_,i)=>({id:i,x:Math.random()*100,y:Math.random()*100,sz:Math.random()*1.4+0.4,d:Math.random()*3,sp:Math.random()*2+1}))).current;
   return(
@@ -681,6 +682,7 @@ export default function TapeIA(){
   // ── LANDING ────────────────────────────────────
   if(screen==="landing") return(
     <div style={base}>
+      <Analytics />
       <Stars p={0.2}/><Nav/>
       {modal&&<Modal area={modal} onClose={()=>setModal(null)}/>}
       <div style={wrap}>
@@ -743,6 +745,7 @@ export default function TapeIA(){
   // ── QUIZ ────────────────────────────────────────
   if(screen==="quiz") return(
     <div style={base}>
+      <Analytics />
       <Stars p={progress}/><Nav/>
       <div style={wrap} ref={topRef}>
         <div style={{paddingTop:36}}>
@@ -774,6 +777,7 @@ export default function TapeIA(){
     const top=results.filter(([,s])=>s>0).slice(0,5);
     return(
       <div style={base}>
+        <Analytics />
         <Stars p={1}/><Nav/>
         {modal&&<Modal area={modal} onClose={()=>setModal(null)}/>}
         <div style={wrap} ref={topRef}>
